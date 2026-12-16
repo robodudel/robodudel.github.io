@@ -6,7 +6,26 @@
 <title>RoboDudel – the music player that DJs your own collection</title>
 <meta name="description" content="RoboDudel automatically chooses the next song based on fit and time last listened. You decide which songs belong together; the app learns from your choices.">
 <link rel="icon" href="assets/mechanical_note_transparent_256.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
+
+<script>
+(function (s, e, n, d, er) {
+  s['Sender'] = er;
+  s[er] = s[er] || function () {
+    (s[er].q = s[er].q || []).push(arguments)
+  }, s[er].l = 1 * new Date();
+  s[er].on = function(event, callback) {
+    s[er].listeners = s[er].listeners || {};
+    (s[er].listeners[event] = s[er].listeners[event] || []).push(callback);
+  };
+  var a = e.createElement(n),
+      m = e.getElementsByTagName(n)[0];
+  a.async = 1;
+  a.src = d;
+  m.parentNode.insertBefore(a, m)
+})(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
+sender('6fd58f27b06580')
+</script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -17,24 +36,24 @@
 <main id="top">
 <section class="hero"><div class="wrap">
   <img src="assets/mechanical_note_transparent_256.png" alt="RoboDudel logo – a music note with a gear">
-  <h1>Your music collection,<br>DJ'd by a robot.</h1>
-  <p class="lead">RoboDudel automatically chooses the next song based on fit and the time you last listened to it. You stay in control: swipe to accept or skip every proposal.</p>
-  <a class="btn" href="#demo">Watch the demo</a><a class="btn alt" href="#features">See features</a>
+  <h1>The music player that knows<br> what to play next.</h1>
+  <p class="lead">Tired of listening to shuffled music or building playlists manually? RoboDudel automatically chooses a song that fits to the previously played song. Confirmed connections form a web that takes you through your collection differently every time. Don't miss the launch of the Android app and sign up to the newsletter. </p>
+  <a class="btn" href="#demo">Watch the demo</a><a class="btn alt" href="#features">See features</a><a class="btn alt" href="#newsletter">Newsletter</a>
 </div></section>
 
 <section id="features" class="alt"><div class="wrap">
   <h2>Features</h2>
-  <p class="sub">Everything RoboDudel does to turn a folder of songs into a flowing set.</p>
+  <p class="sub">Everything RoboDudel does to turn a folder of audio files into a flowing set.</p>
   <div class="grid">
-    <div class="card"><div class="ic">🎧</div><h3>Automatic next song</h3><p>When a song ends, RoboDudel proposes the next one and plays a short signal sound so you know it's a proposal and not yet a confirmed connection.</p></div>
-    <div class="card"><div class="ic">👆</div><h3>Swipe to decide</h3><p>Swipe right (or tap ✓) if two songs fit together, swipe left (or tap ✗) for a different suggestion. RoboDudel waits for your decision.</p></div>
-    <div class="card"><div class="ic">🧠</div><h3>Learns from your choices</h3><p>Proposals are based on audio features extracted from your music, and get more relevant with every accept and skip.</p></div>
-    <div class="card"><div class="ic">⏳</div><h3>Rediscover forgotten songs</h3><p>Proposals steer you toward songs you haven't heard in a while, so your whole collection stays in rotation.</p></div>
-    <div class="card"><div class="ic">🟩</div><h3>Known connections at a glance</h3><p>Songs you've already connected are marked with a green frame. No action needed, just enjoy the transition.</p></div>
-    <div class="card"><div class="ic">✏️</div><h3>Manual pair revision</h3><p>Made a wrong call? Add new song pairs or remove others any time via the menu &gt; Manual Pair Revision.</p></div>
+    <div class="card"><div class="ic">🕸️</div><h3>Web of songs</h3><p>Your collection becomes a web of connections, with each listen tracing a different route – like countless overlapping playlists.</p></div>
+    <div class="card"><div class="ic">⏳</div><h3>Rediscover forgotten songs</h3><p>RoboDudel steers you toward songs you haven't heard in a while, so your whole collection stays in rotation.</p></div>
+    <div class="card"><div class="ic">🎧</div><h3>Known connections</h3><p>RoboDudel prefers to move forward using known connections. Songs you've already connected are marked with a green frame. No action needed, just enjoy the transition.</p></div>
+    <div class="card"><div class="ic">👆</div><h3>New proposal</h3><p>Complement your network with new connections! Swipe right (or tap ✓) if a proposed song fits to the previous one, swipe left (or tap ✗) to reject. RoboDudel waits for your decision.</p></div>
     <div class="card"><div class="ic">🔁</div><h3>Previous song replay</h3><p>Unsure about a match? Tap the previous song in the top bar to replay it and compare.</p></div>
-    <div class="card"><div class="ic">🔑</div><h3>Device ID backup &amp; restore</h3><p>Back up your device ID and restore it on a new phone to keep all your song connections.</p></div>
+    <div class="card"><div class="ic">🧠</div><h3>Learns from your choices</h3><p>The proposal model combines your choices with audio features extracted from your music to improve over time.</p></div>
+    <div class="card"><div class="ic">✏️</div><h3>Manual pair revision</h3><p>Made a wrong call? Add new song pairs or remove others any time via the menu &gt; Manual Pair Revision.</p></div>
     <div class="card"><div class="ic">📂</div><h3>Works with your own files</h3><p>Scans your music folder once, reads tags and album art, and builds your profile. No streaming service required.</p></div>
+    <div class="card"><div class="ic">🔑</div><h3>Device ID backup &amp; restore</h3><p>Back up your device ID and restore it on a new phone to keep all your song connections.</p></div>
   </div>
 </div></section>
 
@@ -42,18 +61,20 @@
   <h2>See it in action</h2>
   <p class="sub">A short walkthrough of RoboDudel proposing, playing and connecting songs.</p>
   <div class="video"><video controls poster="assets/demo-poster.jpg"><source src="assets/demo.mp4" type="video/mp4"></video></div>
+  <p class="credit">Demo music from <a href="https://mixkit.co/free-stock-music/">Mixkit</a>: Cat Walk by Arulo · Night Terrors by Arulo · Deep Urban by Eugenio Mininni · Rising Forest by Diego Nava</p>
 </div></section>
 
 <section id="how" class="alt"><div class="wrap">
   <h2>How it works</h2>
-  <p class="sub">Five steps, and most of the time it's just one swipe.</p>
+  <p class="sub">Six steps, and most of the time it's just one swipe.</p>
   <ol class="steps">
     <li><h3>Set up once</h3><p>Grant storage access. RoboDudel scans your music folder and extracts audio features. This takes a while for big collections but only happens once.</p></li>
     <li><h3>Listen to the current song</h3><p>It plays automatically; pause and resume with the button at the bottom. When it ends, a new proposal follows.</p></li>
     <li><h3>Compare the songs</h3><p>The previous song sits at the top, the proposal below. Decide whether they fit.</p></li>
     <li><h3>Swipe right or left</h3><p>Accept the pairing or skip it. RoboDudel remembers your past choices and acts more independently over time. So, no need to swipe on known pairs.</p>
-      <div class="swipe"><span class="pill ok">→ Accept</span><span class="pill no">← Skip</span></div></li>
+      <div class="swipe"><span class="pill no">← Skip</span><span class="pill ok">Accept →</span></div></li>
     <li><h3>Fix it later</h3><p>From the menu you can add new pairs or remove others whenever you like.</p></li>
+    <li><h3>Every listen is a new path</h3><p>Each accepted pair adds a link between two songs. Over time your confirmed connections form a graph, so RoboDudel can reach songs through many different routes – no fixed playlist, a different journey each time.</p></li>
   </ol>
 </div></section>
 
@@ -61,10 +82,17 @@
   <h2>Privacy first</h2>
   <p class="privacy">To set up your profile and provide proposals, RoboDudel sends extracted features, file paths and song tags to a central server. The audio data on your device is never shared with that server.</p>
 </div></section>
+
+<section id="newsletter" class="alt"><div class="wrap" style="text-align:center">
+  <h2>Stay in the loop</h2>
+  <p class="sub">Sign up for the RoboDudel newsletter and don't miss the Android app launch.</p>
+  <div id="sender-form" style="max-width:480px;margin:0 auto"><div style="text-align: left" class="sender-form-field" data-sender-form-id="47ba6393ca55bf30CRh"></div></div>
+  <p class="credit">We respect your privacy. See our <a href="email-privacy.html">privacy notice</a>.</p>
+</div></section>
 </main>
 
 <footer><div class="wrap">
-  <p>RoboDudel · Version 1.0</p>
+  <p>RoboDudel · Version 1.0 · <a href="email-privacy.html">Email privacy</a></p>
   <p>Audio decoding powered by <a href="https://ffmpeg.org">FFmpeg</a> (LGPLv2.1). Uses the <a href="https://www.kaggle.com/models/google/yamnet/tfLite/tflite">YAMNet</a> audio embedding model by Google LLC (Apache License 2.0).</p>
 </div></footer>
 </body>

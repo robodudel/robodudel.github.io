@@ -31,5 +31,13 @@ ol.steps h3{margin:0 0 4px}ol.steps p{margin:0;color:var(--muted)}
 .pill{padding:10px 20px;border-radius:999px;font-weight:600}
 .pill.ok{background:#8aff1f26;color:var(--accent2)}.pill.no{background:#ff9a3c26;color:var(--red)}
 .privacy{max-width:760px;margin:0 auto;text-align:center;color:var(--muted)}
+.credit{margin:16px auto 0;max-width:520px;text-align:center;color:var(--muted);font-size:14px}
 footer{padding:40px 0;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid #ffffff14}
 footer p{margin:4px 0}
+@media (max-width:640px){
+  .nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px}
+  .brand img{width:26px;height:26px}
+  .nav nav{width:100%;margin-left:0;display:flex;overflow-x:auto;gap:16px;padding-bottom:4px;scrollbar-width:none}
+  .nav nav::-webkit-scrollbar{display:none}
+  .nav nav a{margin-left:0;white-space:nowrap;font-size:14px}
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methodology – how RoboDudel finds the next song</title>
+<meta name="description" content="How RoboDudel picks the next song: audio features, a neural network that proposes matching pairs, and a path search over your confirmed connections.">
+<link rel="icon" href="assets/mechanical_note_transparent_256.png">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html#top"><img src="assets/mechanical_note_transparent_256.png" alt="">RoboDudel</a>
+  <nav><a href="index.html#features">Features</a><a href="index.html#demo">Demo</a><a href="index.html#how">How it works</a><a href="manual.html">Manual</a><a href="methodology.html">Methodology</a><a href="index.html#privacy">Privacy</a></nav>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <h2>Methodology</h2>
+  <p class="sub">How RoboDudel decides what to play next, confirmed connections and candidates.</p>
+
+  <div class="prose">
+    <h3>The short version</h3>
+    <p>RoboDudel combines three things:</p>
+    <ul>
+      <li>One-off on device <strong>feature extraction</strong> to characterise your audio files once they are added to the music folder.</li>
+      <li>A <strong>neural network</strong> model that proposes which songs might fit together, so you can build your web of confirmed song connections without hussle.</li>
+      <li>A <strong>search algorithm</strong> that finds long unplayed songs that are easy to reach within this web of confirmed and unconfirmed connections.</li>
+    </ul>
+
+    <h3>1. Audio feature extraction </h3>
+    <p>When you set up the app, it decodes each audio file on your device and passes it through <a href="https://www.kaggle.com/models/google/yamnet/tfLite/tflite">YAMNet</a>, a pretrained audio model by Google. The result is an <em>embedding</em>: a compact list of numbers that describes how a song sounds, such as its instruments, rhythm and mood. The embeddings together with other calculated features and tags such as the artist are sent to the server. The audio itself stays on your device. The audio cannot be recovered from the extracted features. </p>
+
+    <h3>2. Neural network song pair classification</h3>
+    <p>A pair you accept becomes a <strong>confirmed connection</strong>. Rejected pairs are remembered too and are not proposed again. Over time the confirmed connections form a graph, in which songs are the nodes and your accepted pairs are the links. Unjudged pairs can still come up as <strong>candidates</strong>.</p>
+    <p>For every pair of songs in your collection, a neural network estimates the probability that - <em>you</em> would say - the two fit together.</p>
+    <p>The model is trained on the decisions of <strong>all users</strong>. Every accepted pair is a positive example and every rejected pair a negative one. This shared training teaches it general patterns of which kind of songs tend to go together, so even a new user gets sensible proposals from the start. The model is retrained regularly, so it keeps improving as more people contribute and collections grow.</p>
+    <p>On top of this shared knowledge sits a <strong>personal layer</strong>: a learned profile for each user that adjusts the shared predictions towards your own taste. The more you decide, the more the proposals reflect what fits for you rather than for the average listener. Early on, while the model has seen few of your choices, proposals may appear rougher.</p>
+
+    <h3>3. Search algorithm to find the next song</h3>
+    <p>When a song finishes playing, RoboDudel explores the graph several steps ahead from the current track, scoring each potential route. Thanks to <a href="https://numba.pydata.org/">Numba</a>, the algorithm keeps selection time to a minimum, ensuring seamless transitions between songs. At the same time, it accommodates multiple objectives, assigning higher scores to routes that:</p>
+
+    <ul>
+      <li>pass through <strong>long unplayed</strong> songs, so your whole collection stays in rotation;</li>
+      <li>pass through <strong>Confirmed connections</strong>, which are treated as graph edges (100% probability), while <strong>unconfirmed candidates</strong> are considered potential graph edges and weighed by their probability;</li>
+      <li>reach songs further away in the graph from where you started, <strong>creating shortcuts</strong> and enhancing connectivity within your song web.</li>
+      <li><strong>connect untouched parts</strong> of your collection to an existing web. </li>
+      <li>The algorithm doesn't take user input for granted. Pair proposals keep a <strong>balance between</strong> the inconvenience of <strong>user interactionand and </strong> improvements in <strong>web connectivity</strong>. </li>
+    </ul>
+    <p>The first step of the best-scoring route is the song that plays next. If it is a confirmed connection, it simply plays. If it is a candidate, you are asked to swipe. A recently played song may still come up again, even though it is contributing a low score to the overall projected route. This is intentional and helps reach longer unplayed songs on the route. </p>
+    <p>If the search runs out of good routes, for example because you have rejected many proposals in a row, RoboDudel restarts from the song you have waited longest to hear.</p>
+    <p>If the search runs out of good routes, for example because you have rejected many proposals in a row, RoboDudel restarts from the song you have waited longest to hear.</p>
+
+    <h3>What this means in practice</h3>
+    <ul>
+      <li>Early on you will swipe a lot. The web is small and the network is still learning your taste.</li>
+      <li>As the web grows, more transitions are confirmed and require no action.</li>
+      <li>The same song can lead to different next songs on different days, because what counts as "long unplayed" changes.</li>
+      <li>Mistakes aren't permanent. You can add or remove pairs under Manual Pair Revision, and the model learns from the corrections.</li>
+    </ul>
+
+    <p class="note">Proposals result from statistical estimates, not facts about your music. Your swipes always have the final say.</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>RoboDudel · Version 1.0 · <a href="index.html">Back to RoboDudel</a> · <a href="email-privacy.html">Email privacy</a></p>
+  <p>Audio decoding powered by <a href="https://ffmpeg.org">FFmpeg</a> (LGPLv2.1). Uses the <a href="https://www.kaggle.com/models/google/yamnet/tfLite/tflite">YAMNet</a> audio embedding model by Google LLC (Apache License 2.0).</p>
+</div></footer>
+</body>
+</html>

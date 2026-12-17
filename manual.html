@@ -1,0 +1,71 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>User Manual – RoboDudel</title>
+<meta name="description" content="How to set up and use RoboDudel: first launch, accepting and rejecting song proposals, and the app menu.">
+<link rel="icon" href="assets/mechanical_note_transparent_256.png">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+{% include header.html %}
+
+<main>
+<section><div class="wrap">
+  <h2>User Manual</h2>
+  <p class="sub">Welcome to RoboDudel! Everything you need to get started.</p>
+
+  <div class="prose">
+    <p>RoboDudel is all about connecting songs — a bit like a good DJ would do — but with your favourite songs only. You decide which songs to connect, RoboDudel provides proposals based on extracted audio features for your review, steering you toward long unplayed songs. Of course, you can also manually pair songs to create connections between them.</p>
+
+    <h3 id="setup">1. Initial setup</h3>
+    <p>Upon first launch, please grant RoboDudel storage permissions to access your music files. It will then be able to scan your music folder for audio files and extract audio features. This may take some time depending on the size of your collection but needs to be done just once.</p>
+    <p>RoboDudel sends extracted features, file paths, song tags and your decisions (accepted and rejected song pairs) to a central server to set up your profile and provide song pair proposals. Your decisions are used to train the proposal model for all users. The audio data on your device is never shared with our server.</p>
+    <p>Consider backing up your RoboDudel device ID — see <strong>Backup Device ID</strong> and <strong>Restore Device ID</strong> in the <a href="#menu">menu</a>.</p>
+
+    <h3 id="usage">2. How to use</h3>
+
+    <h3 id="first-song">2.1. First song</h3>
+    <p>The app initialises with a new song (and no previous song). This happens when you use RoboDudel for the first time. Afterwards, the app re-initialises when long unplayed songs are out of reach. This happens less often as your collection becomes more connected.</p>
+    <ol>
+      <li><strong>Listen to the current song.</strong> The song will play automatically. You can pause/play using the button at the bottom.</li>
+      <li><strong>Next song proposal after the current song finishes.</strong> When the song finishes, RoboDudel proposes a new song to continue with.</li>
+    </ol>
+
+    <h3 id="proposals">2.2. Song proposals</h3>
+    <p>You can see the previous song at the top and the current proposal below. Already connected current songs are marked with a green frame. In this case no further action is required.</p>
+    <p>Otherwise, you have probably heard a signal sound right before the actual song. Then the current song is a proposal rather than an existing connection. In this case, follow the steps below.</p>
+    <ol>
+      <li><strong>Compare the songs.</strong> Listen to the current song and decide if it fits well with the previous song. Tap on the previous song (top bar) to replay it if you're unsure. RoboDudel continuously learns from your choices to provide you with more relevant connection proposals.</li>
+      <li><strong>Swipe right to accept.</strong> If you feel the songs fit well together, swipe right or tap the green checkmark button.</li>
+      <li><strong>Swipe left to reject.</strong> If the proposal doesn't fit, swipe left or tap the red X button to reject it.</li>
+      <li><strong>Next song proposal.</strong> RoboDudel waits for your decision before moving on to the next song.</li>
+      <li><strong>Manual pair revision.</strong> Wrong decision? Review and adjust song pairings anytime via the menu (top right) &gt; Manual Pair Revision.</li>
+    </ol>
+
+    <h3 id="menu">3. Menu options (top right icon)</h3>
+    <ul>
+      <li><strong>User Manual:</strong> Opens this guide.</li>
+      <li><strong>Manual Pair Revision:</strong> Add or correct song pairings.</li>
+      <li><strong>Backup Device ID:</strong> Securely back up your unique device ID (e.g. send it to yourself via email). This is important for recovering your data on song connections if you switch devices.</li>
+      <li><strong>Restore Device ID:</strong> If you have a backed-up device ID, use this option to restore it to your current device, linking it to your existing RoboDudel collection.</li>
+      <li><strong>About:</strong> View information about the RoboDudel application, including version details and credits.</li>
+    </ul>
+
+    <h3 id="troubleshooting">Troubleshooting</h3>
+    <p>If you encounter issues, please check your internet connection and ensure all necessary permissions are granted.</p>
+
+    <p class="note">Want to know how proposals are chosen? Read the <a href="methodology.html">methodology</a>. Thank you for using RoboDudel!</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>RoboDudel · Version 1.0 · <a href="index.html">Back to RoboDudel</a> · <a href="email-privacy.html">Email privacy</a></p>
+  <p>Audio decoding powered by <a href="https://ffmpeg.org">FFmpeg</a> (LGPLv2.1). Uses the <a href="https://www.kaggle.com/models/google/yamnet/tfLite/tflite">YAMNet</a> audio embedding model by Google LLC (Apache License 2.0).</p>
+</div></footer>
+</body>
+</html>

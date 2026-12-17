@@ -1,0 +1,6 @@
+{%- assign home = "index.html" -%}
+{%- if page.url == "/" or page.url == "/index.html" -%}{%- assign home = "" -%}{%- endif -%}
+<header class="nav"><div class="wrap">
+  <a class="brand" href="{{ home }}#top"><img src="assets/mechanical_note_transparent_256.png" alt="">RoboDudel</a>
+  <nav><a href="{{ home }}#features">Features</a><a href="{{ home }}#demo">Demo</a><a href="{{ home }}#how">How it works</a><a href="manual.html">Manual</a><a href="methodology.html">Methodology</a><a href="{{ home }}#privacy">Privacy</a></nav>
+</div></header>
